@@ -56,6 +56,12 @@ the source repo (narrow with `--arch`, `--branch`), signs each commit, and updat
 for all apps. `flatpak.prune_depth` (3) keeps the last three commits of each ref so `flatpak update --commit=` can roll
 back.
 
+**Release channels.** A build on a branch other than `flatpak.default_branch` (`master`) is a release channel, such as
+`stable`: build it with `flatpak-builder --default-branch=stable` and publish with `--branch stable`. It gets its own
+record (`flatpak@stable` in `meta/builds.json`), its own `<app-id>-stable.flatpakref` and its own block on the page, so
+test builds published on `master` afterwards never replace it. Users install it with
+`flatpak install --user icesuite-test <app-id>//stable`.
+
 ### Debian / Ubuntu
 ```bash
 tools/icesuite.py publish-deb --app icefin-player --commit abc1234 dist/*.deb
