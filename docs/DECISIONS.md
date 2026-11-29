@@ -1,6 +1,20 @@
 # Decision and action log
 
-Newest first. **User** = Micaiah's call; **Claude** = proposed by Claude, open to change.
+Newest first. **User** = the maintainer's call; **Claude** = proposed by Claude, open to change.
+
+## 2026-11-29: the icesuite-release plan
+Recorded from the icesuite-release plan, written on 29 November in the IceSuite 2027 master plan's thirteenth edition.
+- **User:** CI publishes the test builds here; nobody publishes by hand from a workstation once the release workflow
+  is in place.
+- **User:** the stable signing keys live in a GitHub environment secret, so only the release workflow can use them.
+- **User:** stable builds get their own site, `icesuite-stable`, on GitHub Pages, keeping three versions per app.
+- **User:** the publishing tool stays Python. The tool and the catalog move to `icesuite-release`, which is public
+  under MIT; this repository keeps serving the test builds.
+- **User:** the Jellyfin plugin channel is merged into the release tooling first.
+- **Note:** the Flatpak release channels added here on 2026-11-29 (a `stable` branch beside the test builds, for
+  IceFin Player 1.0) are the interim stable channel. They stay until `icesuite-stable` is live, and the plan's
+  migration step moves them there.
+- **Note:** IceBreaker's app ID is `io.github.stealthx3.icebreaker-client` from 1.0.1 (pull request #7).
 
 ## 2026-11-26: IceBreaker joins the catalog
 - **User:** new Flatpak test builds of IceBreaker (formerly Argosy Desktop, a desktop port of Argosy for RomM) are
