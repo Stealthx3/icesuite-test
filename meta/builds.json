@@ -1,0 +1,33 @@
+{
+  "icefin-player": {
+    "flatpak": {
+      "version": "0.1.0-alpha.2+qa8",
+      "date": "2026-12-01T02:33:15Z",
+      "commit": "9d488efd63a042a820f020aee8089abe78dd9760",
+      "notes": "main 9d488ef: video in Gamescope on AMD and Intel shows its picture again (EGL on X11); Auto decodes in copy mode if EGL can't start",
+      "app_id": "io.github.stealthx3.IcefinPlayer",
+      "refs": [
+        "app/io.github.stealthx3.IcefinPlayer/x86_64/master"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "master"
+    }
+  },
+  "icebreaker": {
+    "flatpak": {
+      "version": "1.0.1",
+      "date": "2026-11-28T15:12:37Z",
+      "commit": "cd3ee54",
+      "app_id": "io.github.stealthx3.icebreaker-client",
+      "refs": [
+        "app/io.github.stealthx3.icebreaker-client/x86_64/master"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "master"
+    }
+  }
+}
