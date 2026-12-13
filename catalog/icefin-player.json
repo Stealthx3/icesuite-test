@@ -12,7 +12,7 @@
   "categories": ["Multimedia"],
   "formats": {
     "flatpak": {
-      "app_id": "io.github.stealthx3.IcefinPlayer",
+      "app_id": "io.github.stealthx3.icefinplayer",
       "needs_flathub": true
     },
     "deb": {
