@@ -48,11 +48,19 @@ Build with `flatpak-builder --repo=$HOME/fp-repo …` as usual, then:
 ```bash
 tools/icesuite.py publish-flatpak --app icefin-player --src-repo ~/fp-repo \
   --version 0.1.0-alpha.3 --commit abc1234
+tools/icesuite.py publish-flatpak --app icebreaker --src-repo ~/icebreaker-repo \
+  --version 0.5.0 --commit def5678
 ```
 It copies the app ref and its extensions (`.Locale`; `.Debug` only with `--with-debug`) for every arch and branch in
 the source repo (narrow with `--arch`, `--branch`), signs each commit, and updates the summary and the shared appstream
 for all apps. `flatpak.prune_depth` (3) keeps the last three commits of each ref so `flatpak update --commit=` can roll
 back.
+
+**Release channels.** A build on a branch other than `flatpak.default_branch` (`master`) is a release channel, such as
+`stable`: build it with `flatpak-builder --default-branch=stable` and publish with `--branch stable`. It gets its own
+record (`flatpak@stable` in `meta/builds.json`), its own `<app-id>-stable.flatpakref` and its own block on the page, so
+test builds published on `master` afterwards never replace it. Users install it with
+`flatpak install --user icesuite-test <app-id>//stable`.
 
 ### Debian / Ubuntu
 ```bash
@@ -118,7 +126,8 @@ refused instead of overwriting their build: `sync --force`, publish again, push.
 Add `--push` to a `publish-…` command to do it in one step.
 
 ## Size budget
-GitHub Pages allows 1 GB per site. Rough sizes today: Icefin Player's Flatpak (app + Locale, depth 3) about 220 MB.
+GitHub Pages allows 1 GB per site. Rough sizes today: IceFin Player's Flatpak (app + Locale, depth 3) about 220 MB.
+IceBreaker bundles its own Java runtime: run `check` after its first publish and record its size here.
 If `check` warns, lower `flatpak.prune_depth` to 1 or 2 first; deltas (`flatpak.static_deltas`) cost space and
 are off.
 
