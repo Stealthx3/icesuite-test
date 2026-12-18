@@ -1,0 +1,47 @@
+{
+  "icefin-player": {
+    "flatpak": {
+      "version": "1.0.0",
+      "date": "2026-12-13T03:52:50Z",
+      "commit": "cc409aca",
+      "notes": "1.0.0, the first stable release, under the new app ID",
+      "app_id": "io.github.stealthx3.icefinplayer",
+      "refs": [
+        "app/io.github.stealthx3.icefinplayer/x86_64/master"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "master"
+    },
+    "flatpak@stable": {
+      "version": "1.0.2",
+      "date": "2026-12-18T03:04:50Z",
+      "commit": "ab525497",
+      "notes": "IceFin Player 1.0.2 (1.0.1 was not released)",
+      "app_id": "io.github.stealthx3.icefinplayer",
+      "refs": [
+        "app/io.github.stealthx3.icefinplayer/x86_64/stable"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "stable"
+    }
+  },
+  "icebreaker": {
+    "flatpak": {
+      "version": "1.0.1",
+      "date": "2026-11-28T15:12:37Z",
+      "commit": "cd3ee54",
+      "app_id": "io.github.stealthx3.icebreaker-client",
+      "refs": [
+        "app/io.github.stealthx3.icebreaker-client/x86_64/master"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "master"
+    }
+  }
+}
