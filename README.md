@@ -23,32 +23,16 @@ Users only ever add a repository once per platform. A new IceSuite app shows up 
 - Stay inside GitHub's limits: a 1 GB Pages site, 100 MB per file, and a git history that doesn't grow with every build.
 
 ## How it is laid out
-- **`main` (this branch)** is the source: the publish tool, the app catalog, the config, icons and the public key.
+- **`main` (this branch)** holds this page and the public key, `keys/icesuite-test.gpg` (Flatpak and APT).
 - **`gh-pages`** is the generated site that GitHub Pages serves. Every publish replaces it with **one parentless
   commit**, so the 200+ MB of build objects are never stacked in history. Don't edit it by hand.
 
-```
-config.json            site URL, repository names, signing key fingerprint, retention
-catalog/<app>.json     one file per IceSuite app: name, links, package IDs per format
-icons/                 app icons used on the page and in .flatpakref files
-keys/icesuite-test.gpg the public OpenPGP key (Flatpak + APT)
-tools/icesuite.py      the publisher: sync, publish-flatpak/deb/apk/windows/jellyfin, push
-tools/test-e2e.sh      end-to-end test with throwaway keys (also run by CI)
-docs/                  publishing guide, adding an app, migration, decision log
-```
-
-## Publishing (short version)
-In the lab guest that holds the signing keys:
-```bash
-tools/icesuite.py sync
-tools/icesuite.py publish-flatpak --app icefin-player --src-repo ~/fp-repo --version 0.1.0-alpha.3 --commit abc1234
-tools/icesuite.py publish-deb     --app icefin-player --commit abc1234 icefin-player_0.1.0~alpha3_amd64.deb
-tools/icesuite.py publish-apk     --app some-app --commit abc1234 app-release.apk
-tools/icesuite.py publish-windows --app some-app --version 0.1.0-alpha.3 --commit abc1234 SomeApp-Setup.exe
-tools/icesuite.py publish-jellyfin --app icetube --channel alpha --version 0.1.0-alpha.1 --commit abc1234 icetube_0.1.0.1.zip SHA256SUMS
-tools/icesuite.py push
-```
-Full guide: [docs/PUBLISHING.md](docs/PUBLISHING.md). New app: [docs/ADDING-AN-APP.md](docs/ADDING-AN-APP.md).
+## Publishing
+The publishing tool, the app catalog, the config, the icons and the guides live in
+[icesuite-release](https://github.com/Stealthx3/icesuite-release), which publishes to this repository:
+[publishing guide](https://github.com/Stealthx3/icesuite-release/blob/main/docs/PUBLISHING.md),
+[adding an app](https://github.com/Stealthx3/icesuite-release/blob/main/docs/ADDING-AN-APP.md).
+`tools/icesuite.py` here only refuses and says where the tool went.
 
 ## Apps
 | App | What it is | Source | Formats in the catalog | Flatpak app ID |
@@ -57,7 +41,7 @@ Full guide: [docs/PUBLISHING.md](docs/PUBLISHING.md). New app: [docs/ADDING-AN-A
 | IceBreaker | Controller-first game launcher for RomM, a desktop port of Argosy (formerly Argosy Desktop) | [Stealthx3/icebreaker-client](https://github.com/Stealthx3/icebreaker-client) | Flatpak | `io.github.stealthx3.icebreaker-client` |
 | IceTube | YouTube subscriptions and search inside Jellyfin | [Stealthx3/icetube](https://github.com/Stealthx3/icetube) (private for now; releases carry a source tarball) | Jellyfin plugin | — |
 
-An app is listed on the install page as soon as its catalog file is on `main`; its install steps appear with its
+The catalog in icesuite-release is the full list of apps; an app's install steps appear on the install page with its
 first published build.
 
 ### Installing a test build (Flatpak)
@@ -65,7 +49,7 @@ Add the remotes once, then install any app from them:
 ```bash
 flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak remote-add --user --if-not-exists icesuite-test https://stealthx3.github.io/icesuite-test/flatpak/icesuite-test.flatpakrepo
-flatpak install --user icesuite-test io.github.stealthx3.icefinplayer
+flatpak install --user icesuite-test io.github.stealthx3.icefinplayer//stable
 flatpak install --user icesuite-test io.github.stealthx3.icebreaker-client
 ```
 `flatpak update` keeps them current.
@@ -77,8 +61,8 @@ the old app's data and game library on first start. IceBreaker is an independent
 
 ## History
 This repository started as `icefin-flatpak-test`, a Flatpak-only remote for IceFin Player. The move to a multi-app,
-multi-format repository is described in [docs/MIGRATION.md](docs/MIGRATION.md); decisions are logged in
-[docs/DECISIONS.md](docs/DECISIONS.md). IceBreaker joined on 2026-11-26, the second app in the catalog.
+multi-format repository is described in [docs/MIGRATION.md](docs/MIGRATION.md); decisions up to December 2026 are in
+[docs/DECISIONS.md](docs/DECISIONS.md), later ones in icesuite-release. IceBreaker joined on 2026-11-26, the second app in the catalog.
 
 Signing key: "Icefin Player test repository", ed25519, fingerprint `532C A3B2 8FBA 72FC 9C9F 369C 1CD5 3BAD 4D48 EB54`
 (kept from the Flatpak-only days so existing installs keep trusting it).
