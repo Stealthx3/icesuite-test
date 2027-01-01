@@ -1,0 +1,77 @@
+{
+  "icefin-player": {
+    "flatpak": {
+      "version": "1.0.0",
+      "date": "2026-12-13T03:52:50Z",
+      "commit": "cc409aca",
+      "notes": "1.0.0, the first stable release, under the new app ID",
+      "app_id": "io.github.stealthx3.icefinplayer",
+      "refs": [
+        "app/io.github.stealthx3.icefinplayer/x86_64/master"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "master",
+      "endoflife": {
+        "reason": "IceFin Player's master branch now follows stable",
+        "rebase": "app/io.github.stealthx3.icefinplayer/x86_64/stable"
+      }
+    },
+    "flatpak@stable": {
+      "version": "1.0.5",
+      "date": "2026-12-31T20:41:53Z",
+      "commit": "245b45d1",
+      "app_id": "io.github.stealthx3.icefinplayer",
+      "refs": [
+        "app/io.github.stealthx3.icefinplayer/x86_64/stable"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "stable",
+      "tool": "icesuite-release@570cf89eadb1"
+    }
+  },
+  "icebreaker": {
+    "flatpak": {
+      "version": "1.0.1",
+      "date": "2026-11-28T15:12:37Z",
+      "commit": "cd3ee54",
+      "app_id": "io.github.stealthx3.icebreaker-client",
+      "refs": [
+        "app/io.github.stealthx3.icebreaker-client/x86_64/master"
+      ],
+      "arches": [
+        "x86_64"
+      ],
+      "branch": "master"
+    }
+  },
+  "icesuite-jellyfin-sso": {
+    "jellyfin-beta": {
+      "version": "6.0.0-beta.1",
+      "date": "2026-12-31T08:31:44Z",
+      "commit": "49bf051",
+      "notes": "BETA: IceSuite's Jellyfin 12 fork of the SSO plug-in. Back up Jellyfin first and keep a local administrator password. Not for daily use.",
+      "plugin_version": "6.0.0.101",
+      "channel": "beta",
+      "tag": "icesuite-jellyfin-sso-v6.0.0-beta.1",
+      "release_url": "https://github.com/Stealthx3/icesuite-test/releases/tag/icesuite-jellyfin-sso-v6.0.0-beta.1",
+      "files": [
+        {
+          "name": "icesuite-jellyfin-sso_6.0.0.101.zip",
+          "url": "https://github.com/Stealthx3/icesuite-test/releases/download/icesuite-jellyfin-sso-v6.0.0-beta.1/icesuite-jellyfin-sso_6.0.0.101.zip",
+          "size": 184076,
+          "sha256": "066614fd102f77c27caa4f3d2b17702de7042cf85d7cc41c42174741cb787103"
+        },
+        {
+          "name": "SHA256SUMS",
+          "url": "https://github.com/Stealthx3/icesuite-test/releases/download/icesuite-jellyfin-sso-v6.0.0-beta.1/SHA256SUMS",
+          "size": 102,
+          "sha256": "c3d5932ca220f2ad53d0aca10c6bb29010731726a005bd0c8284ccd8ccf7db99"
+        }
+      ]
+    }
+  }
+}

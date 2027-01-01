@@ -1,0 +1,21 @@
+[
+  {
+    "guid": "505ce9d1-d916-42fa-86ca-673ef241d7df",
+    "name": "IceSuite SSO (beta)",
+    "description": "Beta: sign in to Jellyfin 12 through an SSO provider (IceSuite fork of the Jellyfin SSO plug-in)",
+    "overview": "BETA. IceSuite's fork of the archived Jellyfin SSO plug-in, moved to Jellyfin 12 and .NET 10: OpenID Connect and SAML sign-in, account linking, and SSO-linked accounts without a stored password sealed. Same plug-in ID as the original, so its settings carry over. Back up Jellyfin first and keep a local administrator password. Beta builds: not for daily use.",
+    "owner": "IceSuite",
+    "category": "Authentication",
+    "imageUrl": "https://stealthx3.github.io/icesuite-test/jellyfin/images/icesuite-jellyfin-sso.png",
+    "versions": [
+      {
+        "version": "6.0.0.101",
+        "changelog": "BETA: IceSuite's Jellyfin 12 fork of the SSO plug-in. Back up Jellyfin first and keep a local administrator password. Not for daily use.",
+        "targetAbi": "12.0.0.0",
+        "sourceUrl": "https://github.com/Stealthx3/icesuite-test/releases/download/icesuite-jellyfin-sso-v6.0.0-beta.1/icesuite-jellyfin-sso_6.0.0.101.zip",
+        "checksum": "534cb4da19255765917b9e666490b699",
+        "timestamp": "2026-12-31T08:31:40Z"
+      }
+    ]
+  }
+]
